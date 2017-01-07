@@ -2,8 +2,7 @@
 
 > If you want to save the images uploaded to your storage, 
 > **DracEditor** also provide to handle it by customing uploader.
->
-> This script below is how to create it:
+> and this script below is how to create it:
 
 **1. `settings.py`**
 
