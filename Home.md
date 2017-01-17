@@ -20,12 +20,42 @@ import time
 DRACEDITOR_UPLOAD_PATH = 'images/uploads/{}'.format(time.strftime("%Y/%m/%d/"))
 DRACEDITOR_UPLOAD_URL = '/api/uploader/'  # change to local uploader
 
+# Maximum Upload Image
+# 2.5MB - 2621440
+# 5MB - 5242880
+# 10MB - 10485760
+# 20MB - 20971520
+# 50MB - 5242880
+# 100MB 104857600
+# 250MB - 214958080
+# 500MB - 429916160
+MAX_IMAGE_UPLOAD_SIZE = 5242880  # 5MB
+
 # Media Path
 MEDIA_URL = '/media/'
 MEDIA_ROOT = '/path/to/yourenv/yourproject/media'
 ```
 
-**2. `views.py`**
+**2. `encoder.py`**
+
+```python
+from django.utils.functional import Promise
+from django.utils.encoding import force_text
+from django.core.serializers.json import DjangoJSONEncoder
+
+# This problem because we found error encoding,
+# as docs says, django has special `DjangoJSONEncoder`
+# https://docs.djangoproject.com/en/1.10/topics/serialization/#serialization-formats-json
+# and this answer: http://stackoverflow.com/a/31746279/6396981
+
+class LazyEncoder(DjangoJSONEncoder):
+    def default(self, obj):
+        if isinstance(obj, Promise):
+            return force_text(obj)
+        return super(LazyEncoder, self).default(obj)
+```
+
+**3. `views.py`**
 
 ```python
 import os
@@ -38,6 +68,8 @@ from django.utils.translation import ugettext_lazy as _
 from django.contrib.auth.decorators import login_required
 from django.core.files.storage import default_storage
 from django.core.files.base import ContentFile
+
+from path.to.encoder import LazyEncoder
 
 
 @login_required
@@ -57,9 +89,18 @@ def markdown_uploader(request):
                 data = json.dumps({
                     'status': 405,
                     'error': _('Bad image format.')
-                })
+                }, cls=LazyEncoder)
                 return HttpResponse(
-                    data, content_type="application/json", status=405)
+                    data, content_type='application/json', status=405)
+
+            if image._size > settings.MAX_IMAGE_UPLOAD_SIZE:
+                to_MB = settings.MAX_IMAGE_UPLOAD_SIZE / (1024 * 1024)
+                data = json.dumps({
+                    'status': 405,
+                    'error': _('Maximum image file is %(size)MB.') % {'size': to_MB}
+                }, cls=LazyEncoder)
+                return HttpResponse(
+                    data, content_type='application/json', status=405)
 
             img_uuid = "{0}-{1}".format(uuid.uuid4().hex[:10], image.name)
             tmp_file = os.path.join(settings.DRACEDITOR_UPLOAD_PATH, img_uuid)
