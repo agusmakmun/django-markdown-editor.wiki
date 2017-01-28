@@ -36,26 +36,7 @@ MEDIA_URL = '/media/'
 MEDIA_ROOT = '/path/to/yourenv/yourproject/media'
 ```
 
-**2. `encoder.py`**
-
-```python
-from django.utils.functional import Promise
-from django.utils.encoding import force_text
-from django.core.serializers.json import DjangoJSONEncoder
-
-# This problem because we found error encoding,
-# as docs says, django has special `DjangoJSONEncoder`
-# https://docs.djangoproject.com/en/1.10/topics/serialization/#serialization-formats-json
-# and this answer: http://stackoverflow.com/a/31746279/6396981
-
-class LazyEncoder(DjangoJSONEncoder):
-    def default(self, obj):
-        if isinstance(obj, Promise):
-            return force_text(obj)
-        return super(LazyEncoder, self).default(obj)
-```
-
-**3. `views.py`**
+**2. `views.py`**
 
 ```python
 import os
@@ -69,7 +50,7 @@ from django.contrib.auth.decorators import login_required
 from django.core.files.storage import default_storage
 from django.core.files.base import ContentFile
 
-from path.to.encoder import LazyEncoder
+from draceditor.utils import LazyEncoder
 
 
 @login_required
