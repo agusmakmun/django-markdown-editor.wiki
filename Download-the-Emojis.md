@@ -1,4 +1,4 @@
-If you want to save the emoji icons to your local storage, you also can use with this;
+If you want to save the emoji icons to your local storage, you can use with this;
 
 ```python
 try:
