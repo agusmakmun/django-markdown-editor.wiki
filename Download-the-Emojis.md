@@ -11,9 +11,9 @@ except ImportError:
 from draceditor.extensions.emoji import EMOJIS
 
 emoji_path = 'emojis/' # create this folder first
+base_url = 'https://assets-cdn.github.com/images/icons/emoji/'
 
 for emoji in EMOJIS:
-    base_url = 'https://assets-cdn.github.com/images/icons/emoji/'
     emoji_image = emoji.replace(':', '') + '.png'
     
     urlretrieve(base_url + emoji_image, emoji_path + emoji_image)
