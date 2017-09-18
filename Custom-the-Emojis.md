@@ -25,7 +25,7 @@ for emoji in EMOJIS:
 # Custom the Emojis
 
 > The emojis are not complete yet, because the religion reason.
-> But, you custom that emojis by changing these files:
+> But, you can custom that emojis by changing these files:
 
 - `martor/extensions/emoji.py`
 - `martor/static/plugins/js/emojis.min.js`
