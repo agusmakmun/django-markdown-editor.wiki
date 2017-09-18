@@ -8,7 +8,7 @@ except ImportError:
     # python3
     from urllib.request import urlretrieve
 
-from draceditor.extensions.emoji import EMOJIS
+from martor.extensions.emoji import EMOJIS
 
 emoji_path = 'emojis/' # create this folder first
 base_url = 'https://assets-cdn.github.com/images/icons/emoji/'
