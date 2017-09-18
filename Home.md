@@ -1,15 +1,15 @@
 ## Create custom uploader
 
 > If you want to save the images uploaded to your storage, 
-> **DracEditor** also provide to handle it by customing uploader.
+> **MARTOR** also provide to handle it by customing uploader.
 > and this script below is how to create it:
 
 **1. `settings.py`**
 
 ```python
-# Global draceditor settings
+# Global martor settings
 # Input: string boolean, `true/false`
-DRACEDITOR_ENABLE_CONFIGS = {
+MARTOR_ENABLE_CONFIGS = {
     'imgur': 'true',     # to enable/disable imgur uploader/custom uploader.
     'mention': 'true',   # to enable/disable mention
     'jquery': 'true',    # to include/revoke jquery (require for admin default django)
@@ -17,8 +17,8 @@ DRACEDITOR_ENABLE_CONFIGS = {
 
 # Upload to locale storage
 import time
-DRACEDITOR_UPLOAD_PATH = 'images/uploads/{}'.format(time.strftime("%Y/%m/%d/"))
-DRACEDITOR_UPLOAD_URL = '/api/uploader/'  # change to local uploader
+MARTOR_UPLOAD_PATH = 'images/uploads/{}'.format(time.strftime("%Y/%m/%d/"))
+MARTOR_UPLOAD_URL = '/api/uploader/'  # change to local uploader
 
 # Maximum Upload Image
 # 2.5MB - 2621440
@@ -50,7 +50,7 @@ from django.contrib.auth.decorators import login_required
 from django.core.files.storage import default_storage
 from django.core.files.base import ContentFile
 
-from draceditor.utils import LazyEncoder
+from martor.utils import LazyEncoder
 
 
 @login_required
@@ -84,7 +84,7 @@ def markdown_uploader(request):
                     data, content_type='application/json', status=405)
 
             img_uuid = "{0}-{1}".format(uuid.uuid4().hex[:10], image.name.replace(' ', '-'))
-            tmp_file = os.path.join(settings.DRACEDITOR_UPLOAD_PATH, img_uuid)
+            tmp_file = os.path.join(settings.MARTOR_UPLOAD_PATH, img_uuid)
             def_path = default_storage.save(tmp_file, ContentFile(image.read()))
             img_url = os.path.join(settings.MEDIA_URL, def_path)
 
