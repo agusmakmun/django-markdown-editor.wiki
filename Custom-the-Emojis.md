@@ -1,3 +1,5 @@
+# Download the Emojis
+
 If you want to save the emoji icons to your local storage, you can use with this;
 
 ```python
@@ -19,3 +21,11 @@ for emoji in EMOJIS:
     urlretrieve(base_url + emoji_image, emoji_path + emoji_image)
     print("Downloaded: {}".format(emoji_image))
 ```
+
+# Custom the Emojis
+
+> The emojis are not complete yet, because the religion reason.
+> But, you custom that emojis by changing these files:
+
+- `martor/extensions/emoji.py`
+- `martor/static/plugins/js/emojis.min.js`
