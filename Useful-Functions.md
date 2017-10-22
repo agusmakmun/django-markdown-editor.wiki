@@ -1,5 +1,8 @@
 These useful functions to find the images and usernames inside the markdown content, provides specialy for martor.
 
+1. function of `markdown_find_images` is useful if you want to retrieve all images inside the markdown content.
+2. function of `markdown_find_mentions` useful if you need to implement the notification system for user mentioned by another users, something like stackoverflow.
+
 ```python
 import re
 from bs4 import BeautifulSoup
