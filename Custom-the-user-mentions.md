@@ -3,7 +3,7 @@ If you see this [`martor/extensions/mention.py`](https://github.com/agusmakmun/d
 
 ```python
 if MARTOR_ENABLE_CONFIGS['mention'] == 'true':
-    if username in [u.username for u in User.objects.all() if u.is_active]:
+    if username in [u.username for u in User.objects.exclude(is_active=False)]:
 ```
 
 > The markdown only show if `user.is_active`, and we using `django.contrib.auth.models.User`
