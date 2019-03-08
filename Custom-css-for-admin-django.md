@@ -1,0 +1,2 @@
+> Your django `/admin/` style got a problem because this markdown editor?\
+> You can overwrite this css [martor/css/martor-admin.min.css](https://github.com/agusmakmun/django-markdown-editor/blob/master/martor/static/martor/css/martor-admin.css)
