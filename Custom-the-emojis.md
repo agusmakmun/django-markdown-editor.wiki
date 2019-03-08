@@ -13,7 +13,7 @@ except ImportError:
 from martor.extensions.emoji import EMOJIS
 
 emoji_path = 'emojis/' # create this folder first
-base_url = 'https://assets-cdn.github.com/images/icons/emoji/'
+base_url = 'https://github.githubassets.com/images/icons/emoji/'
 
 for emoji in EMOJIS:
     emoji_image = emoji.replace(':', '') + '.png'
