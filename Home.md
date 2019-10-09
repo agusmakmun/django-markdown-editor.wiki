@@ -1,8 +1,8 @@
 ## Create custom uploader
 
-> If you want to save the images uploaded to your storage, 
-> **MARTOR** also provide to handle it by customing uploader.
-> and this script below is how to create it:
+> If you want to save images uploaded to your storage, 
+> **MARTOR** also provides a way to handle this by allowing you to use a custom uploader.
+> The scripts below show how you could do this:
 
 **1. `settings.py`**
 
@@ -111,3 +111,17 @@ urlpatterns = [
     ),
 ]
 ```
+
+To support Django 2 for the urls.py script in part 3 it would be good to also add:
+
+```python
+from yourapp.views import markdown_uploader
+
+urlpatterns = [
+    ....
+    path(
+        'api/uploader/', markdown_uploader, name='markdown_uploader_page'
+    ),
+]
+```
+I hope this is useful, if you have any questions or anything let me know :+1: 
