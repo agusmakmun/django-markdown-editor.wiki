@@ -1,9 +1,8 @@
 Here we using a custom markdown extensions to handle the user mentions.<br/>
-If you see this [`martor/extensions/mention.py`](https://github.com/agusmakmun/django-markdown-editor/blob/master/martor/extensions/mention.py#L28-L29) extension, you can see below lines:
+If you see this [`martor/extensions/mention.py`](https://github.com/agusmakmun/django-markdown-editor/blob/master/martor/extensions/mention.py#L26) extension, you can see below lines:
 
 ```python
-if MARTOR_ENABLE_CONFIGS['mention'] == 'true':
-    if username in [u.username for u in User.objects.exclude(is_active=False)]:
+users = get_user_model().objects.filter(username=username, is_active=True)
 ```
 
 > The markdown only show if `user.is_active`, and we using `django.contrib.auth.models.User`
