@@ -19,7 +19,7 @@ def markdown_find_images(markdown_text):
     provides for:
         jpeg|jpg|png|gif
     demo:
-        https://regex101.com/r/JGlKG9/1
+        https://regex101.com/r/uc3XfV/1
     """
     # patterns = r"[^(\s]+\.(?:jpeg|jpg|png|gif)(?=\b[+^\)])"
     patterns = r"[^(\s]+\.(?:jpeg|jpg|png|gif)(?=\))"
