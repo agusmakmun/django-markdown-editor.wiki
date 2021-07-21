@@ -1,5 +1,5 @@
 Here we using a custom markdown extensions to handle the user mentions.<br/>
-If you see this [`martor/extensions/mention.py`](https://github.com/agusmakmun/django-markdown-editor/blob/master/martor/extensions/mention.py#L26) extension, you can see below lines:
+If you see this [`martor/extensions/mention.py`](https://github.com/agusmakmun/django-markdown-editor/blob/master/martor/extensions/mention.py#L29) extension, you can see below lines:
 
 ```python
 users = get_user_model().objects.filter(username=username, is_active=True)
