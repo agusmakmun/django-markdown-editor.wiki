@@ -21,9 +21,9 @@ def markdown_find_images(markdown_text):
     demo:
         https://regex101.com/r/JGlKG9/1
     """
-    # findgex = r"[^(\s]+\.(?:jpeg|jpg|png|gif)(?=\b[+^\)])"
-    findgex = r"[^(\s]+\.(?:jpeg|jpg|png|gif)(?=\))"
-    return re.findall(findgex, markdown_text)
+    # patterns = r"[^(\s]+\.(?:jpeg|jpg|png|gif)(?=\b[+^\)])"
+    patterns = r"[^(\s]+\.(?:jpeg|jpg|png|gif)(?=\))"
+    return re.findall(patterns, markdown_text)
 
 
 def markdown_find_mentions(markdown_text):
