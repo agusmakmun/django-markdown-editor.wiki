@@ -79,7 +79,7 @@ def markdown_uploader(request):
                 to_MB = settings.MAX_IMAGE_UPLOAD_SIZE / (1024 * 1024)
                 data = json.dumps({
                     'status': 405,
-                    'error': _('Maximum image file is %(size) MB.') % {'size': to_MB}
+                    'error': _('Maximum image file is %(size)s MB.') % {'size': to_MB}
                 }, cls=LazyEncoder)
                 return HttpResponse(
                     data, content_type='application/json', status=405)
