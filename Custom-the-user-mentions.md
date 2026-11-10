@@ -1,18 +1,38 @@
-Here we using a custom markdown extensions to handle the user mentions.<br/>
-If you see this [`martor/extensions/mention.py`](https://github.com/agusmakmun/django-markdown-editor/blob/master/martor/extensions/mention.py#L29) extension, you can see below lines:
+Mentions are written as `@[username]` and rendered by the
+[`martor/extensions/mention.py`](https://github.com/agusmakmun/django-markdown-editor/blob/master/martor/extensions/mention.py)
+markdown extension. They're enabled with `"mention": "true"` in `MARTOR_ENABLE_CONFIGS`.
+
+A mention becomes a link only when that user exists and is active:
 
 ```python
-users = get_user_model().objects.filter(username=username, is_active=True)
+User = get_user_model()
+users = User.objects.filter(
+    is_active=True,
+    **{getattr(User, "USERNAME_FIELD", "username"): username},
+)
 ```
 
-> The markdown only show if `user.is_active`, and we using `django.contrib.auth.models.User`
+It uses `get_user_model()` and the model's `USERNAME_FIELD`, so custom user models work.
 
-For other think, this very possible if you want to custom your own extension and including at `settings.py`
+The link is `<a class="direct-mention-link" href="{MARTOR_MARKDOWN_BASE_MENTION_URL}{username}/">@username</a>`:
 
+```python
+# settings.py
+MARTOR_MARKDOWN_BASE_MENTION_URL = "/profile/"  # -> /profile/<username>/ (default: "")
 ```
+
+While typing, the editor suggests usernames from `MARTOR_SEARCH_USERS_URL`
+(default: `/martor/search-user/`, logged-in users only, active users only).
+
+# Custom mention extension
+
+For other rules (e.g. a different link, or mentioning by e-mail), write your own extension based on
+`martor/extensions/mention.py` and use it in place of `martor.extensions.mention`:
+
+```python
+# settings.py
 MARTOR_MARKDOWN_EXTENSIONS = [
-    ....
-
-    # your custom mention extension
-    'path.to.yourmention'
+    # ... the other extensions
+    "path.to.yourmention",
 ]
+```

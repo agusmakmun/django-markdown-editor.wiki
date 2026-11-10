@@ -1,43 +1,38 @@
-These useful functions to find the images and usernames inside the markdown content, provides specialy for martor.
+Functions to find the images and mentioned usernames in martor's markdown content.
 
-1. function of `markdown_find_images` is useful if you want to retrieve all images inside the markdown content.
-2. function of `markdown_find_mentions` useful if you need to implement the notification system for user mentioned by another users, something like stackoverflow.
+1. `markdown_find_images` returns the image urls in the markdown content.
+2. `markdown_find_mentions` returns the mentioned usernames, e.g. to notify the users mentioned in a
+   post or comment (like StackOverflow).
+
+`markdown_find_mentions` uses BeautifulSoup, which isn't a martor dependency: `pip install beautifulsoup4`.
 
 ```python
 import re
+
 from bs4 import BeautifulSoup
+
 from martor.utils import markdownify
 
 
 def markdown_find_images(markdown_text):
     """
-    return list of image urls inside `markdown_text`.
-    :param `markdown_text` is markdown text to find.
+    Return the list of image urls in `markdown_text`.
 
-    example markdown text:
+    Example:
         Hello ![title](/path/to/image.png)
-    provides for:
-        jpeg|jpg|png|gif
-    demo:
-        https://regex101.com/r/uc3XfV/1
+    Image types: jpeg, jpg, png, gif
+    Demo: https://regex101.com/r/uc3XfV/1
     """
-    # patterns = r"[^(\s]+\.(?:jpeg|jpg|png|gif)(?=\b[+^\)])"
-    patterns = r"[^(\s]+\.(?:jpeg|jpg|png|gif)(?=\))"
-    return re.findall(patterns, markdown_text)
+    pattern = r"[^(\s]+\.(?:jpeg|jpg|png|gif)(?=\))"
+    return re.findall(pattern, markdown_text)
 
 
 def markdown_find_mentions(markdown_text):
     """
-    To find the users that mentioned
-    on markdown content using `BeautifulShoup`.
-
-    input  : `markdown_text` or markdown content.
-    return : `list` of usernames.
+    Return the list of usernames mentioned in `markdown_text` (`@[username]`).
+    Only existing, active users are returned: martor only links those.
     """
-    mark = markdownify(markdown_text)
-    soup = BeautifulSoup(mark, 'html.parser')
-    return list(set(
-        username.text[1::] for username in
-        soup.findAll('a', {'class': 'direct-mention-link'})
-    ))
+    html = markdownify(markdown_text)
+    soup = BeautifulSoup(html, "html.parser")
+    return list({link.text[1:] for link in soup.find_all("a", class_="direct-mention-link")})
 ```

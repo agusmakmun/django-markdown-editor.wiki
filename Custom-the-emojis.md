@@ -1,31 +1,46 @@
-# Download the Emojis
+# Which emojis are supported
 
-If you want to save the emoji icons to your local storage, you can use with this;
+`:name:` becomes an emoji image only for the names listed in
+[`martor/extensions/emoji.py`](https://github.com/agusmakmun/django-markdown-editor/blob/master/martor/extensions/emoji.py)
+(`EMOJIS`). Other names stay as text. For example `:heart:` and `:thumbsup:` work, `:smile:` and `:+1:` don't.
+
+The images are loaded from `MARTOR_MARKDOWN_BASE_EMOJI_URL`
+(default: `https://github.githubassets.com/images/icons/emoji/`), as `<base url><name>.png`.
+
+# Host the emojis yourself
+
+Download the images into your static files:
 
 ```python
-try:
-    # python2
-    from urllib import urlretrieve
-except ImportError:
-    # python3
-    from urllib.request import urlretrieve
+from pathlib import Path
+from urllib.request import urlretrieve
 
 from martor.extensions.emoji import EMOJIS
 
-emoji_path = 'emojis/' # create this folder first
-base_url = 'https://github.githubassets.com/images/icons/emoji/'
+emoji_dir = Path("static/emojis")
+emoji_dir.mkdir(parents=True, exist_ok=True)
+base_url = "https://github.githubassets.com/images/icons/emoji/"
 
 for emoji in EMOJIS:
-    emoji_image = emoji.replace(':', '') + '.png'
-    
-    urlretrieve(base_url + emoji_image, emoji_path + emoji_image)
-    print("Downloaded: {}".format(emoji_image))
+    filename = emoji.strip(":") + ".png"
+    urlretrieve(base_url + filename, emoji_dir / filename)
+    print("Downloaded:", filename)
 ```
 
-# Custom the Emojis
+Then point martor to them:
 
-> The emojis are not complete yet, because the religion reason.
-> But, you can custom that emojis by changing these files:
+```python
+# settings.py
+MARTOR_MARKDOWN_BASE_EMOJI_URL = "/static/emojis/"
+```
 
-- `martor/extensions/emoji.py`
-- `martor/static/plugins/js/emojis.min.js`
+# Change the list
+
+The list exists twice, keep both in sync:
+
+- `martor/extensions/emoji.py` (`EMOJIS`): the names converted to images when rendering.
+- `martor/static/plugins/js/emojis.min.js`: the names offered by the editor's autocomplete and emoji picker.
+
+To use your own list without editing martor, add your own markdown extension (a copy of
+`martor/extensions/emoji.py` with your `EMOJIS`) to `MARTOR_MARKDOWN_EXTENSIONS` in place of
+`martor.extensions.emoji`.
